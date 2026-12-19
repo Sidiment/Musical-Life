@@ -1,0 +1,73 @@
+/* Keep the stage clear. The detailed view lives in the pause / finish sheet. */
+#life.tester #welcome{display:grid;grid-template-columns:min(53vw,274px) min(36vw,192px);gap:12px min(3vw,18px);padding-block:clamp(12px,2.3dvh,28px) calc(12px + var(--bottom))}
+#life.tester #welcome button{width:100%}
+#life.tester #welcome p{display:contents}
+#life.tester #welcome p span{font-size:clamp(11px,3.15vw,14px);line-height:1.4}
+#localNote{grid-column:1/-1;text-align:center;color:#e8dbfb;font-size:clamp(12px,3.2vw,15px);line-height:1.6}
+#life.fixed #growth{cursor:default;pointer-events:none;opacity:1}
+#life.fixed #growth svg{display:none}
+#life.fixed #growth>div{justify-content:center}
+#life.fixed #quickGuide{display:flex;gap:1.2em;justify-content:center;align-items:center;color:#efe6ff;font-size:clamp(13px,3.6vw,17px)}
+#quickGuide span{display:flex;gap:.47em;align-items:center}
+#quickGuide i{background:#ffd869;width:.75em;height:.75em;border-radius:50%;display:inline-block;box-shadow:0 1px 0 #a76f3c}
+#quickGuide span:nth-child(2) i{background:#87e6d5;border-radius:0;transform:rotate(45deg);box-shadow:none}
+#quickGuide span:last-child i{background:#fffdec;width:.57em;height:.57em;box-shadow:none}
+#life.fixed #strip{height:clamp(28px,4dvh,44px)}
+#inspect{font-size:clamp(11px,3.15vw,16px);line-height:1.65;text-align:center;font-variant-numeric:tabular-nums}
+#loadLine{color:#ffdf92}
+#hitLine{color:#9aead0;font-size:.91em}
+#break{width:min(94vw,454px);font:500 clamp(14px,3.6vw,16px)/1.4 system-ui,"PingFang SC",sans-serif;padding:1.12em 1.2em 1.35em;background:linear-gradient(155deg,#372954,#1b1939 75%);overflow:auto;touch-action:pan-y}
+#break.won{background:linear-gradient(155deg,#483051,#221d45 55%,#181532)}
+#break h2,#break #branch,#break>button,#sendRow button{font-family:Pixel,"PingFang SC",sans-serif}
+#break h2{font-size:1.6em;letter-spacing:.06em;margin:.22em auto .48em}
+#break p:empty{display:none}
+#break #recap{font-size:.94em;line-height:1.4}
+#break>button{font-size:1.04em;min-height:43px}
+#break.won #again{background:#4a3863;border-color:#a287b4;box-shadow:0 3px #180e27;color:#ffe3a0}
+#report{margin:.85em 0 .6em;color:#f9f5ff;font-variant-numeric:tabular-nums}
+#overviewStats{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+#overviewStats>div{display:grid;gap:3px}
+#overviewStats strong{font:500 clamp(16px,4.6vw,22px)/1.25 Pixel,system-ui;color:#ffdf84;white-space:nowrap}
+#overviewStats small{font-size:.82em;color:#deceef}
+#missLine{margin:.8em 0 .9em;color:#f3eaff;font-size:.91em}
+#sendRow{display:flex;gap:8px}
+#break #sendRow button{padding:.6em .2em;min-height:43px;margin:0;white-space:nowrap;font-size:.96em}
+#break #saveCsv{background:linear-gradient(#ffe49b,#ffbe58);border-color:#fff2bc;box-shadow:0 3px #b56435;color:#251531}
+#sendHint{font-size:.82em;line-height:1.45;margin:.8em 0;color:#e7d7f7}
+#copyBox{border:1px solid #a890b7;border-radius:6px;width:100%;height:56px;user-select:text;-webkit-user-select:text;background:#201630;color:#eee1ff;resize:vertical;font-size:16px}
+#review{background:#16132fc9;border:1px solid #625080;border-radius:7px;padding:.76em}
+.plotHead{display:flex;justify-content:space-between;align-items:center;color:#e4d4ff;font-size:.83em}
+.plotHead>span+span{color:#8fe1ce}
+.plotHead b{color:#ffdb7a;margin-left:1em}
+.plotHead>span+span:before,.plotHead b:before{content:'';display:inline-block;height:.6em;width:.6em;vertical-align:middle;background:currentColor;margin-right:.38em}
+#history{display:flex;height:66px;margin:.4em 0 .76em;border-bottom:1px solid #6f5e87;align-items:end}
+#break #history button{flex:1;min-width:0;position:relative;height:100%;margin:0;padding:0;background:none;border:none;box-shadow:none;border-radius:0}
+#history i,#history em{position:absolute;inset:auto 13% 0;background:#69c4b1;border-radius:2px 2px 0 0}
+#history em{background:linear-gradient(#ffe28c,#f59f51)}
+#history button[aria-pressed=true]:after{content:'';position:absolute;border-top:5px solid #fff2c9;border-left:4px solid transparent;border-right:4px solid transparent;left:50%;bottom:-7px;transform:translateX(-50%)}
+#inspectPhrase{border:1px solid #685581;background:#2b2447;color:#fff4d0;width:100%;padding:.32em;font:inherit;font-size:.93em;border-radius:5px;min-height:35px}
+#inspectHelp{margin-top:.6em;color:#ffe49b;font-size:.9em}
+#partList,#performed{color:#e4d6f7;margin-top:.33em;font-size:.82em}
+#performed{color:#a1edd6}
+#debugChoice{display:flex;align-items:center;justify-content:center;gap:.6em;font-size:.92em;min-height:42px;margin-top:.64em}
+#debugChoice input{margin:0;accent-color:#ffca67;width:18px;height:18px}
+#debugChoice kbd{color:#ffd27d;border:1px solid #876789;padding:0 .42em;border-radius:3px}
+.sr{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+@media(pointer:coarse){#debugChoice kbd{display:none}#inspectPhrase{font-size:16px}}
+@media(max-width:370px){#break{padding:.9em .72em}#life.fixed #growth{min-width:5em}#life.tester #welcome p span{font-size:10.5px}#review{padding:.65em}#life.tester #start{font-size:17px}}
+@media(max-height:590px){#break{padding:.75em}#history{height:44px}#life.tester #welcome{gap:8px 11px;padding-block:8px calc(7px + var(--bottom))}#life.tester #welcome button{height:43px}#life.tester #localNote{font-size:11px;line-height:1.35}}
+@media(max-height:510px){
+ #life.tester #sign{top:9%}#life.tester #act{font-size:15px}#life.tester h1{font-size:30px}
+ #life.tester #welcome{grid-template-columns:174px 125px minmax(120px,260px);gap:8px 12px;padding-inline:10px}
+ #life.tester #localNote{grid-column:3;grid-row:1/3}
+ #life.tester #welcome p span{font-size:10px}#life.tester #welcome button{font-size:16px;height:35px}
+ #life.tester #inspect{font-size:10px;line-height:1.2;grid-column:2;grid-row:1}
+ #life.tester #inspect:not([hidden])~#keys{grid-row:1/3}
+ #life.tester #inspect:not([hidden])~#strip{grid-row:2}
+ #life.tester #deck:has(#inspect:not([hidden])){grid-template-columns:minmax(0,1fr) min(57vw,365px)}
+}
+.plotHead small{color:#ffaaa0;font-size:1em;margin-left:.85em}
+.plotHead small:before{content:'◆';padding-right:.26em;font-size:.82em}
+#history button span{position:absolute;bottom:calc(100% + 1px);left:50%;width:6px;height:6px;background:#ffaaa0;transform:translateX(-50%) rotate(45deg)}
+#history{margin-top:.93em}
+@media(max-width:359px){.plotHead{font-size:.76em}#history button span{width:5px;height:5px}}

@@ -1,0 +1,116 @@
+#life #act{color:#ffec98;letter-spacing:.23em;text-shadow:0 2px #38203b}
+#life #sign{top:calc(13% + var(--top))}
+#life #sign h1{margin-top:.12em}
+#scene:before{background:linear-gradient(#11133398,#16123924 24%,#23183d06 59%,#1c0c3948 83%,#100e27db)}
+#life:not(.running) #scene:before{background:linear-gradient(#16143690,#23194030 34%,#21153700 65%,#2114329e)}
+#growth{pointer-events:auto;color:#ffebad;border-color:#ce9c69}
+#growth:active{translate:0 2px}
+#life #selectScene{background:#211b3ade;color:#e7d8fa}
+#life #place{line-height:1.36}
+#place small{margin-top:.24em}
+#place small,#place b{background-color:#221638a3;padding:.11em .43em;border-radius:4px}
+#place small{color:#d5f9ed;letter-spacing:.02em}
+#life.peak #growth{border-color:#ffdd85;box-shadow:0 0 12px #ffac4555}
+#life.peak #flag{color:#fff0a1;border-color:#ffd479}
+#life.boost #combo{color:#fff7cd;background:#702c47f5;border-color:#ffce50}
+#life #shops small{font-variant-numeric:tabular-nums}
+#life #shops button{font-variant-numeric:tabular-nums}
+#life #shops button[data-state=ready] svg{filter:drop-shadow(0 0 6px #ffd97960)}
+#life #flag{line-height:1.4;text-wrap:balance}
+#lesson #example{font-size:.84em;line-height:1.52;text-wrap:pretty}
+#lesson #options small{font-size:max(.77em,12px);line-height:1.4}
+#lesson footer{min-height:1.25em}
+#lesson #options .objective{display:grid;grid-template-columns:1fr auto;align-items:center;gap:.45em;background:#1e1938;padding:.65em;border-radius:6px;border:1px solid #645279;font-size:.92em}
+.objective b{color:#ffdc7a}
+#lesson #options .objective.complete b{color:var(--icy)}
+#lesson #options .objective.complete{border-color:#519889}
+#lesson #options button[data-done=true]{min-height:2.35em}
+#lesson #options .price{font-size:.92em}
+#break{width:min(91vw,385px);padding:1.35em 1.3em 1.45em;text-align:center;background:linear-gradient(155deg,#402952,#221c3d)}
+#branch{color:var(--icy);letter-spacing:.14em;font-size:.91em}
+#break h2{margin:.33em auto .5em;color:#ffe094;font-size:1.75em}
+#break p{font-size:.91em;color:#f8eadc;line-height:1.75;white-space:pre-line;margin:.55em auto .95em}
+#break button{display:block;width:100%;padding:.64em .35em;border:1.5px solid #9e84ab;background:#413357;border-radius:7px;margin-top:.54em;box-shadow:0 3px #180e27}
+#break #resume,#break.won #again{border-color:#ffefb8;color:#281731;background:linear-gradient(#ffe39d,#ffbf58);box-shadow:0 3px #ae6737}
+#break button:active{translate:0 2px}
+#break.won{background:linear-gradient(155deg,#492e55,#151733)}
+@media(max-width:400px){
+  #life #place{font-size:14px}
+  #place small{font-size:11px}
+  #life #place b,#life #place small{padding:.1em .28em}
+  #life #flag{font-size:13px}
+  #life #shops button{gap:3px}
+  #life #growth{min-width:6em;padding-inline:.4em}
+}
+@media(max-width:350px){
+  #life #place{font-size:12px}
+  #life #place small{font-size:10px}
+  #life #growth{min-width:5.6em}
+  #life #flag{font-size:11px}
+}
+@media(max-height:510px){
+  #lesson{padding:.45em .85em}
+  #lesson header{margin:.25em 0 .4em}
+  #lesson #options button{min-height:2.55em;padding:.2em .45em}
+  #lesson #options{gap:.36em}
+  #lesson #options strong{font-size:.96em}
+  #lesson #options small{font-size:12px}
+  #lesson #options .objective{padding:.45em}
+  #lesson #example,#lesson footer{margin-top:.4em;font-size:.8em}
+  #break{padding:.8em}
+  #break button{padding:.47em}
+  #break p{margin:.42em auto}
+  #life #flag{font-size:12px}
+}
+#life #selectScene{align-items:center;justify-content:center}
+#growth>div:first-child{align-items:center}
+#growth svg{width:1.12em;height:1em}
+#forecast{padding:.53em .75em .61em;background:#1b1534;border-radius:6px;border:1px solid #674f7d;margin-bottom:.7em}
+#previewHead{display:flex;justify-content:space-between;align-items:baseline;font-size:.79em;color:#f6e3ff}
+#legend{color:#acf2d7;font-size:.92em}
+#bars{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:100%;gap:.33em;height:clamp(61px,10dvh,91px);margin-top:.3em;position:relative}
+#bars:before,#bars:after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:#675b85}
+#bars:after{bottom:39%;background:#52436470}
+#bars span{display:flex;flex-direction:column;justify-content:end;align-items:center;height:100%;min-height:0;position:relative;z-index:1}
+#bars b{font-size:.74em;line-height:1;color:#ffdc85;margin-bottom:3px}
+#bars i{display:flex;align-items:end;width:72%;background:#74ddc6;border-radius:2px 2px 0 0;overflow:hidden;box-shadow:0 0 0 1px #1f152f}
+#bars em{height:100%;width:100%;background:linear-gradient(#fff1a1 3px,#ffc668 3px,#ee8857)}
+@media(max-width:380px){
+  #growth>div:first-child{gap:.22em}
+  #life #growth{margin-right:48px}
+  #life #wallet{font-size:11px}
+  #life #income{font-size:9px}
+}
+@media(max-height:510px){
+  #forecast{padding:.35em .6em}
+  #bars{height:47px}
+  #life #growth{margin-right:60px}
+  #life #hud #place small{margin-top:0}
+}
+#place #duet{display:block;color:#96ffdf;border:1px solid #478583;background:#132739e6;letter-spacing:0}
+#ceiling{margin-top:.95em;padding:.5em .6em;display:flex;align-items:center;justify-content:space-between;gap:.3em;line-height:1.45;border:1px solid #665572;border-radius:6px;background:#1b1534;font-size:.78em;color:#e5d2f5}
+#ceiling b{white-space:nowrap;color:#95f4d8;font-size:1.14em}
+#life.fresh #shops #bandShop[data-state=done]{opacity:.92;color:var(--icy)}
+#life.fresh #growth{min-width:6em;flex:none}
+#life.fresh #growth svg{flex:none}
+@media(min-width:400px) and (max-width:540px){
+  #life.fresh #growth{font-size:3vw;padding-inline:.42em;margin-right:55px}
+  #life.fresh #growth>div:first-child{gap:.22em}
+  #life.fresh #place{font-size:3.65vw}
+  #life.fresh #wallet{padding-inline:.46em}
+  #life.fresh #hud{gap:3px}
+}
+@media(max-width:399px){
+  #life.fresh #place #duet{font-size:10px}
+  #life.fresh #growth{padding-inline:.38em}
+  #life.fresh #growth>div:first-child{gap:.18em}
+  #life.fresh #shops small{font-size:11px}
+  #life.fresh #shops svg{width:1.23em;height:1.23em}
+  #ceiling{font-size:.76em;padding-inline:.43em}
+}
+@media(max-height:510px){
+  #ceiling{margin-top:.5em;padding:.2em .6em}
+  #life.fresh #place{display:grid;grid-template-columns:auto auto;align-items:center;justify-items:center}
+  #life.fresh #place #part{grid-column:1;grid-row:2}
+  #life.fresh #place #duet{grid-column:2;grid-row:1/3;margin-left:5px}
+}
