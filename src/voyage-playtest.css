@@ -1,0 +1,57 @@
+#picker{width:min(94vw,850px);padding:clamp(12px,2.2vw,24px);background:linear-gradient(140deg,#32264f 0%,#1a1534 60%,#292044);border-color:#b1a0cf;box-shadow:0 0 0 3px #180d2c,0 6px #130c29,0 14px 50px #10052091,inset 0 0 0 3px #4a3865;scrollbar-width:thin}
+#picker::backdrop{background:#0c0821b8}
+.pickHeader{display:flex;align-items:center;gap:.65em;margin-bottom:clamp(10px,1.9dvh,19px)}
+.pickHeader>div{margin-right:auto}
+.pickMark{display:flex;align-items:center;gap:.5em;font-size:clamp(11px,1.55dvh,15px);letter-spacing:.15em;color:var(--gold);line-height:1.25}
+.pickMark svg{width:1.1em;height:1.1em}
+#pickTitle{margin-top:3px;font-size:clamp(20px,3.4dvh,32px);color:#fff4da;outline:0}
+#restart,#returnGame{height:42px;border-radius:7px;display:flex;align-items:center;justify-content:center}
+#returnGame{width:42px;border:1px solid #786695;color:#e0d2f6}
+#returnGame svg{width:16px;height:16px}
+#restart{color:var(--gold);background:#433159;border:1px solid #bc8e7e;gap:.55em;font-size:clamp(14px,1.8dvh,18px);padding:0 .78em}
+#restart kbd{font:inherit;font-size:.85em;border:1px solid #ba917c;border-radius:4px;padding:.08em .32em}
+#scenes{--gap:clamp(7px,1.5dvh,14px);display:grid;gap:var(--gap);grid-template-columns:repeat(4,minmax(0,1fr))}
+#scenes button{height:clamp(92px,18dvh,148px);position:relative;isolation:isolate;overflow:hidden;border:1.5px solid #806491;border-radius:7px;box-shadow:0 3px #120d29;text-align:left;display:flex;align-items:end;padding:.55em .66em;color:#fff6df;font-size:clamp(15px,2.25dvh,20px);text-shadow:0 2px #16112b,0 0 4px #16112b}
+#scenes img,#scenes button:after{position:absolute;inset:0;width:100%;height:100%;z-index:-2;object-fit:cover;object-position:50% 56%;pointer-events:none}
+#scenes button:after{content:"";z-index:-1;background:linear-gradient(#130a2726,transparent 27%,#0e0a215c 56%,#09061dea)}
+#scenes button[data-scene="home"] img{filter:saturate(.56) brightness(.75)}
+#scenes button[data-scene="hall"] img{object-position:50% 22%}
+#scenes button[data-scene="tour"] img{width:34%}
+#scenes button[data-scene="tour"] img:nth-child(2){left:33.33%}
+#scenes button[data-scene="tour"] img:nth-child(3){left:66%}
+#scenes small{position:absolute;top:.4em;right:.45em;font-size:clamp(11px,1.55dvh,14px);color:#f3e8ff;padding:.14em .45em .18em;border-radius:4px;background:#16102cd6;letter-spacing:.02em}
+#scenes button[aria-current=true]{box-shadow:0 0 0 1px #ffdb74,0 3px #110b23;border-color:#ffeab9;color:#ffe191}
+#scenes button[aria-current=true] small{background:var(--gold);color:#2b1a38;text-shadow:none}
+#scenes button:active,#restart:active,#returnGame:active{transform:translateY(2px)}
+.pickInfo{color:#d5c7eb;text-align:center;font-size:clamp(12px,min(3.56vw,1.85dvh),16px);margin-top:clamp(10px,1.85dvh,18px);line-height:1.5;text-wrap:balance}
+#selectScene{pointer-events:auto;position:relative;color:#ffe39a;background:#211934e8;border:1px solid #e2bc86;border-radius:5px;padding:.28em .6em;display:inline-flex;gap:.5em;align-items:center;margin-top:.3em;font-size:clamp(12px,1.65dvh,16px);white-space:nowrap}
+#selectScene:after{content:"";width:.62em;height:.36em;background:currentColor;clip-path:polygon(0 0,100% 0,50% 100%)}
+#selectScene:before{content:"";position:absolute;inset:-10px -3px -7px}
+#endScenes{border:1px solid #82718f;border-radius:6px;padding:.7em 1.7em;font-size:.78em;color:#ffde86;margin-top:-2.5em}
+[data-playtest] #chapter{min-width:0}
+[data-playtest] #openPicker{color:var(--gold);padding:.44em .95em}
+[data-playtest] #opening{gap:clamp(7px,1.2dvh,12px)}
+[data-playtest] #place{display:block}
+@media(hover:hover){
+  #scenes button:hover,#restart:hover,#returnGame:hover,#selectScene:hover{border-color:#ffe09f;filter:brightness(1.18)}
+}
+@media(pointer:coarse){#restart kbd{display:none}}
+@media(max-width:670px) and (orientation:portrait){
+  #picker{max-width:510px;padding:clamp(11px,3.5vw,18px)}
+  #scenes{grid-template-columns:repeat(2,minmax(0,1fr));--gap:clamp(6px,1.12dvh,11px)}
+  #scenes button{height:clamp(54px,calc((100dvh - 256px - var(--top) - var(--bottom)) / 6),120px);padding:.4em .55em}
+  #scenes small{top:.28em;right:.32em}
+}
+@media(max-height:490px) and (orientation:landscape){
+  #picker{padding:10px 14px}
+  #pickTitle{font-size:18px}
+  .pickHeader{margin-bottom:7px}
+  #scenes button{height:clamp(55px,calc((100dvh - 155px - var(--top) - var(--bottom)) / 3),98px);font-size:14px;padding:.34em .5em}
+  #scenes small{top:.24em;right:.35em}
+  #restart,#returnGame{height:35px}
+  .pickInfo{margin-top:8px}
+}
+@media(max-width:375px){
+  [data-playtest] #journey .counter{font-size:12px;padding:0 .29em}
+  [data-playtest] #selectScene{padding:.28em .38em}
+}
