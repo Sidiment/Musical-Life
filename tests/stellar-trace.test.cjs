@@ -56,6 +56,20 @@ test('Each gesture completes on the last star only and can be retried',()=>{
   assert.equal(trace.points.length,0);
 });
 
+test('Each new lesson extends the same star path and only the finale closes it',()=>{
+  const {trace,ends,send}=scene();
+  trace.start('star');
+  const full=trace.points;
+  for(const [kind,count] of [['starLine',2],['starTurn',3],['starHalf',4],['star',6]]){
+    trace.start(kind);
+    assert.equal(trace.closed,kind==='star');
+    assert.deepEqual(trace.points,full.slice(0,count));
+    trace.points.forEach((p,i)=>send(i?'pointermove':'pointerdown',p));
+    assert.equal(trace.active,false);
+    assert.equal(ends.at(-1),kind);
+  }
+});
+
 test('Fast swipes hit skipped samples. Lifts, resize and other fingers leave progress intact',()=>{
   const {trace,ends,send,rotate}=scene();
   trace.start('wave');

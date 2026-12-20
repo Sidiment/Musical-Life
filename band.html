@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#17132c">
+<title>星奏旅人 · 六幕巡演</title>
+<link rel="icon" href="assets/star.svg">
+<link rel="stylesheet" href="src/band.css">
+</head>
+<body>
+<div id="wash"></div>
+<main id="game" class="welcome">
+  <div id="art"></div>
+  <header id="hud" hidden>
+    <div id="wallet"><span>掌声</span><b id="cash">0</b></div>
+    <button id="destination" disabled><span id="dest"></span><i></i></button>
+    <button class="pause" aria-label="暂停、重试或选场"><svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor"><path d="M3 2h4v14H3zM11 2h4v14h-4z"/></svg></button>
+  </header>
+  <section id="scene">
+    <canvas id="sky"></canvas>
+    <canvas id="stage"></canvas>
+    <canvas id="sheet"></canvas>
+    <canvas id="trace" tabindex="-1" aria-label="从最亮的星开始，沿虚线连接星点，也可用空格键逐点指挥" hidden></canvas>
+    <div id="legend" hidden>
+      <div><b id="place"></b><span id="tune"></span></div>
+      <button id="compare" aria-label="暂停查看这八拍的原谱与亲弹谱"><span id="numbers"></span> <em>›</em></button>
+    </div>
+    <button id="friend" hidden><span></span></button>
+    <div id="line" hidden></div>
+    <div id="signal" role="status" hidden></div>
+    <div id="intro">
+      <div class="crest"><i></i>✦<i></i></div>
+      <h1>星奏旅人</h1>
+      <p>从阁楼到星海</p>
+    </div>
+    <div id="home">
+      <button id="start" class="gold">从阁楼开始</button>
+      <div class="homeOptions"><button class="select">选场试玩</button><button id="oldReports" class="reports" hidden>试玩记录</button></div>
+    </div>
+    <button id="quietPause" class="pause" aria-label="暂停" hidden>Ⅱ</button>
+    <button id="last" aria-label="弹奏下一个音" hidden>♪</button>
+    <button id="cadence" hidden>收束终曲　›</button>
+    <div id="end" hidden><p>今天，我把整首曲子弹完了。</p><button id="again">再听一次</button><button class="select">选场试玩</button><button class="reports">导出试玩数据</button></div>
+  </section>
+  <section id="desk" hidden>
+    <div id="status"><span id="combo"></span><span id="hint"></span></div>
+    <div id="shop"></div>
+    <div id="arrival" hidden>
+      <button id="depart" class="gold"><span id="mail"></span><span id="nextVenue" aria-live="polite"></span><span aria-hidden="true">›</span></button>
+      <button class="reports" id="thisReport" aria-label="导出本站试玩数据"><svg width="20" height="18" viewBox="0 0 20 18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 1v10M5 6l5 5 5-5M2 12v4h16v-4"/></svg>导出数据</button>
+    </div>
+    <div id="keys"></div>
+  </section>
+  <div id="shade"></div>
+  <dialog id="panel">
+    <section id="pausePage">
+      <p id="chapter"></p><h2 id="pausedAt"></h2>
+      <button class="gold resume">继续演奏</button>
+      <button id="retry">重试本站</button>
+      <button class="select">选场试玩</button>
+      <button class="reports">导出试玩数据</button>
+      <button id="explain">弹奏与升级</button>
+      <button id="title">回到标题</button>
+    </section>
+    <section id="routes" hidden>
+      <h2>选场试玩</h2>
+      <p>带着此前学会的技能入场</p>
+      <div id="routeList"></div>
+      <button class="back">返回</button>
+    </section>
+    <section id="guide" hidden>
+      <h2>弹奏与升级</h2>
+      <p>金音落到横线时，点下同列琴键。长尾按住，双音一起按，箭头滑到邻键。键盘用 D F G H J，扫弦时按住起点再按邻键。</p>
+      <p>白点随连奏响起，青音由乐队接手。漏拍不扣掌声。离手后音乐放轻，仍有少量收益。</p>
+      <p>点名字升级，乐队接手几拍，保留连击。满级后该声部掌声 ×3。观众中有人走来时，点他入队。</p>
+      <p>点原谱看同句对比。完成本站后，点琴键上方的邀请函出发。暂停时也能导出各站试玩数据。</p>
+      <button class="back">返回</button>
+    </section>
+    <section id="records" hidden>
+      <h2>试玩记录</h2>
+      <p id="recordInfo"></p>
+      <button id="allCsv" class="gold">导出全部 CSV</button>
+      <div id="recordList"></div>
+      <p id="saveStatus" role="status"></p>
+      <button class="back">返回</button>
+    </section>
+    <section id="score" hidden>
+      <h2>同一句，八拍</h2>
+      <p id="barName"></p>
+      <div id="pair"></div>
+      <p id="credit"></p>
+      <button class="resume gold">继续演奏</button>
+    </section>
+  </dialog>
+</main>
+<script src="src/pianist.js"></script>
+<script src="src/concert-crowd.js"></script>
+<script src="src/band-stage.js"></script>
+<script src="src/stellar-trace.js"></script>
+<script src="src/band-music.js"></script>
+<script src="src/band-chart.js"></script>
+<script src="src/band-run.js"></script>
+<script src="src/band-roll.js"></script>
+<script src="src/band-sky.js"></script>
+<script src="src/band-icons.js"></script>
+<script src="src/band-report.js"></script>
+<script src="src/band-archive.js"></script>
+<script src="src/band-ui.js"></script>
+</body>
+</html>

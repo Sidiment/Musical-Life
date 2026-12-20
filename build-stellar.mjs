@@ -15,7 +15,7 @@ const html=read('stellar.html')
   .replace('</body>',()=>['<script>globalThis.gameArtwork='+JSON.stringify(art)+'</script>',
     ...scripts.map(src=>'<script>\n'+src+'\n</script>'),'<!-- Font license\n'+read('assets/OFL.txt')+'\n-->','</body>'].join('\n'));
 // GitHub Pages serves this same offline build. The ?playtest link opens the picker.
-mkdirSync(file('docs/'),{recursive:true});
-writeFileSync(file('docs/index.html'),html);
+mkdirSync(file('docs/five/'),{recursive:true});
+writeFileSync(file('docs/five/index.html'),html);
 writeFileSync(file('星奏旅人 · 五颗星.html'),html);
 writeFileSync(file('星奏旅人 · Playtest.html'),html.replace('<html lang="zh-CN">','<html lang="zh-CN" data-playtest>').replace('<title>星奏旅人 · 五颗星</title>','<title>星奏旅人 · 五颗星 Playtest</title>'));

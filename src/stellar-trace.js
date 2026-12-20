@@ -7,11 +7,16 @@ globalThis.StellarTrace=(()=>{
   const dist=(a,b)=>Math.hypot(b.x-a.x,b.y-a.y);
   const gold='#ffd66e',cream='#fffadb',mint='#89fce7';
   const marks=['#ffe278','#98ffe0','#ff9872','#ffadde','#ad9aff'];
+  // Learn the actual route in order. Each rehearsal begins at the same star.
+  const star=[0,2,4,1,3,0].map(n=>[Math.sin(n*TAU/5),-Math.cos(n*TAU/5)]);
   const shapes={
     arc:[[-1,.60],[0,-.72],[1,.60]],
     wave:[[-1,0],[-.5,-.64],[0,0],[.5,.64],[1,0]],
     triangle:[[-.93,.75],[0,-.90],[.93,.75],[-.93,.75]],
-    star:[0,2,4,1,3,0].map(n=>[Math.sin(n*TAU/5),-Math.cos(n*TAU/5)])
+    starLine:star.slice(0,2),
+    starTurn:star.slice(0,3),
+    starHalf:star.slice(0,4),
+    star
   };
   function pixelStar(g,x,y,r,color){
     const p=Math.max(1,Math.round(r*.27));
@@ -101,7 +106,7 @@ globalThis.StellarTrace=(()=>{
       this.w=w;this.h=h;
       this.cx=w*.5;this.cy=h*.422;
       this.sy=Math.min(w*.372,h*.232);
-      this.sx=Math.min(w*.375,h*(this.kind==='star' ? .257 : .44));
+      this.sx=Math.min(w*.375,h*(this.kind.startsWith('star') ? .257 : .44));
       this.scale=clamp(Math.min(w,h)/395,.71,1.44);
       this.points=shapes[this.kind].map(([x,y])=>({x:this.cx+x*this.sx,y:this.cy+y*this.sy}));
       const gap=Math.min(...this.points.slice(1).map((b,i)=>dist(this.points[i],b)));
